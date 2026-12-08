@@ -3,7 +3,7 @@ name: pmp
 services:
   timescaledb:
     # Tag to be pinned to an exact version once we know what it resolves to.
-    image: timescale/timescaledb:latest-pg17
+    image: timescale/timescaledb:2.32.2-pg17
     container_name: pmp-timescaledb
     restart: no
     environment:
@@ -23,7 +23,7 @@ services:
 
   mosquitto:
     # Tag to be pinned once we know the exact version.
-    image: eclipse-mosquitto:2
+    image: eclipse-mosquitto:2.1.2-alpine
     container_name: pmp-mosquitto
     restart: no
     ports:
