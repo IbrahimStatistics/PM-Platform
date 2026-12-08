@@ -5,7 +5,7 @@ services:
     # Tag to be pinned to an exact version once we know what it resolves to.
     image: timescale/timescaledb:latest-pg17
     container_name: pmp-timescaledb
-    restart: unless-stopped
+    restart: no
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -25,7 +25,7 @@ services:
     # Tag to be pinned once we know the exact version.
     image: eclipse-mosquitto:2
     container_name: pmp-mosquitto
-    restart: unless-stopped
+    restart: no
     ports:
       - "127.0.0.1:${MQTT_HOST_PORT:-1883}:1883"
     volumes:
